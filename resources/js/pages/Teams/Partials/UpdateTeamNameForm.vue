@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { useForm } from '@inertiajs/vue3';
-import HeadingSmall from '@/components/HeadingSmall.vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useForm } from '@inertiajs/vue3';
 
-const props = defineProps([ 'team', 'permissions']);
+const props = defineProps(['team', 'permissions']);
 
 const form = useForm({
     name: props.team.name,
@@ -25,11 +24,13 @@ const updateTeamName = () => {
         <form @submit.prevent="updateTeamName" class="space-y-6">
             <!-- Team Owner Information -->
             <div class="grid gap-2">
-                <Label>{{ $t('Team Owner :teamName', { teamName: props.team.name }) }}</Label>
+                <Label>{{
+                    $t('Team Owner :teamName', { teamName: props.team.name })
+                }}</Label>
 
-                <div class="flex items-center mt-2">
+                <div class="mt-2 flex items-center">
                     <img
-                        class="w-12 h-12 rounded-full object-cover"
+                        class="h-12 w-12 rounded-full object-cover"
                         :src="team.owner.profile_photo_url"
                         :alt="team.owner.name"
                     />
@@ -57,7 +58,10 @@ const updateTeamName = () => {
                 <InputError :message="form.errors.name" class="mt-2" />
             </div>
 
-            <div v-if="permissions.canUpdateTeam" class="flex items-center gap-4">
+            <div
+                v-if="permissions.canUpdateTeam"
+                class="flex items-center gap-4"
+            >
                 <Button :disabled="form.processing">
                     {{ $t('Save') }}
                 </Button>
@@ -68,7 +72,10 @@ const updateTeamName = () => {
                     leave-active-class="transition ease-in-out"
                     leave-to-class="opacity-0"
                 >
-                    <p v-show="form.recentlySuccessful" class="text-sm text-muted-foreground">
+                    <p
+                        v-show="form.recentlySuccessful"
+                        class="text-sm text-muted-foreground"
+                    >
                         {{ $t('Saved.') }}
                     </p>
                 </Transition>

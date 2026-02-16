@@ -36,7 +36,10 @@ return [
     ],
 
     'bank' => [
-        'url' => env('BANK_URL', 'http://localhost/dev-bank'),
+        'url' => env('BANK_URL', 'http://localhost/bank-dev'),
     ],
 
+    'jwt' => [
+        'key' => env('JWT_KEY'),
+    ],
 ];

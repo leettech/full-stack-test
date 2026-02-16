@@ -4,9 +4,9 @@ namespace Lib\Billing\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use Lib\Billing\Events\CheckoutIntent;
 use Illuminate\Support\Arr;
 use Laravel\Cashier\Cashier;
+use Lib\Billing\Events\CheckoutIntent;
 use Lib\Tenancy\TenantBilling;
 
 class ProductController extends Controller

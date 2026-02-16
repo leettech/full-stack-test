@@ -21,11 +21,11 @@ class IssueInvoice
             throw new \Exception('Invoice is already issued');
         }
 
-        if (!$invoice->due_date) {
+        if (! $invoice->due_date) {
             throw new \Exception('Invoice must have a due date to be issued');
         }
 
-        if (!$invoice->amount || $invoice->amount <= 0) {
+        if (! $invoice->amount || $invoice->amount <= 0) {
             throw new \Exception('Invoice must have a valid amount to be issued');
         }
 

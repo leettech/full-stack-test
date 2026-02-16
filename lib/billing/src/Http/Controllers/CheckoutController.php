@@ -4,9 +4,9 @@ namespace Lib\Billing\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use Laravel\Cashier\Cashier;
 use Lib\Billing\StripeBillingPortal;
 use Lib\Billing\StripeCheckout;
-use Laravel\Cashier\Cashier;
 
 class CheckoutController extends Controller
 {

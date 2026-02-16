@@ -3,8 +3,8 @@
 namespace Lib\Billing\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use Lib\Billing\StripeBillingPortal;
 use Illuminate\Http\Request;
+use Lib\Billing\StripeBillingPortal;
 
 class BillingPortalController extends Controller
 {

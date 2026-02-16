@@ -5,14 +5,14 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 use App\Features;
+use App\HasFeatures;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Laravel\Fortify\TwoFactorAuthenticatable;
-use App\HasFeatures;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Lab404\Impersonate\Models\Impersonate;
 use Laravel\Cashier\Billable;
+use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Jetstream\HasTeams;
 use Laravel\Sanctum\HasApiTokens;
@@ -20,16 +20,17 @@ use Lib\Billing\ValidSubscription;
 
 class User extends Authenticatable
 {
+    use Billable;
+
+    use HasApiTokens;
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable, TwoFactorAuthenticatable;
-    use HasApiTokens;
-    use HasProfilePhoto;
     use HasFeatures;
+    use HasProfilePhoto;
+    use HasTeams;
     use Impersonate;
     use SoftDeletes;
     use ValidSubscription;
-    use HasTeams;
-    use Billable;
 
     /**
      * The attributes that are mass assignable.

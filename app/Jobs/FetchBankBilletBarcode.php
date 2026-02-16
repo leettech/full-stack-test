@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Events\BilletCodeEvent;
 use App\Models\BankBillet;
 use App\Services\BankService;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -29,11 +30,12 @@ class FetchBankBilletBarcode implements ShouldQueue
             // Fetch the billet from the bank API
             $billetData = $bankService->getBillet($this->bankBillet->code);
 
-            if (!$billetData) {
+            if (! $billetData) {
                 Log::warning('Failed to fetch bank billet barcode', [
                     'bank_billet_id' => $this->bankBillet->id,
                     'code' => $this->bankBillet->code,
                 ]);
+
                 return;
             }
 
@@ -48,6 +50,8 @@ class FetchBankBilletBarcode implements ShouldQueue
                     'bank_billet_id' => $this->bankBillet->id,
                     'code' => $this->bankBillet->code,
                 ]);
+
+                event(new BilletCodeEvent($this->bankBillet));
             }
         } catch (\Exception $e) {
             Log::error('Error fetching bank billet barcode', [

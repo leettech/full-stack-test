@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-       $option = select(
+        $option = select(
             label: 'Criar usuário dev@test.com com senha 123?',
             options: [
                 1 => 'Sim',

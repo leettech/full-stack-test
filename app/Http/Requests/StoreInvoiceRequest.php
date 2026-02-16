@@ -23,7 +23,8 @@ class StoreInvoiceRequest extends FormRequest
     {
         return [
             'customer_id' => ['required', 'exists:customers,id'],
-            'status' => ['required', 'string', 'in:draft,pending,paid,overdue,cancelled'],
+            'status' => ['required', 'string', 'in:draft,pending,issued,paid,overdue,cancelled'],
+            'issue_date' => ['required', 'date'],
             'due_date' => ['required', 'date', 'after_or_equal:issue_date'],
             'metadata' => ['nullable', 'array'],
             'items' => ['required', 'array', 'min:1'],

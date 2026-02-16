@@ -29,7 +29,7 @@
     },
     "[vue]": {
         "editor.rulers": [120],
-        "editor.defaultFormatter": "rvest.vs-code-prettier-eslint"
+        "editor.defaultFormatter": "Vue.volar"
     },
     "favorites.resources": [
         {

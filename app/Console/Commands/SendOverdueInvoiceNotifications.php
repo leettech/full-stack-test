@@ -42,6 +42,7 @@ class SendOverdueInvoiceNotifications extends Command
 
         if ($overdueInvoices->isEmpty()) {
             $this->info('✓ No overdue invoices found.');
+
             return Command::SUCCESS;
         }
 
@@ -56,9 +57,9 @@ class SendOverdueInvoiceNotifications extends Command
                 $invoice->code,
                 $invoice->customer->name,
                 $invoice->customer->email,
-                '$' . number_format($invoice->amount / 100, 2),
+                '$'.number_format($invoice->amount / 100, 2),
                 $invoice->due_date->format('Y-m-d'),
-                $daysOverdue . ' days',
+                $daysOverdue.' days',
             ];
         }
 
@@ -69,11 +70,13 @@ class SendOverdueInvoiceNotifications extends Command
 
         if ($isDryRun) {
             $this->warn('🏃 DRY RUN MODE - No notifications will be sent.');
+
             return Command::SUCCESS;
         }
 
-        if (!$this->confirm('Do you want to send overdue notifications to these customers?', true)) {
+        if (! $this->confirm('Do you want to send overdue notifications to these customers?', true)) {
             $this->info('Operation cancelled.');
+
             return Command::SUCCESS;
         }
 

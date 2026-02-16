@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Inertia\Inertia;
-use App\Models\Invoice;
-use App\Models\Customer;
 use App\Actions\IssueInvoice;
 use App\Http\Requests\StoreInvoiceRequest;
 use App\Http\Requests\UpdateInvoiceRequest;
+use App\Models\Customer;
+use App\Models\Invoice;
+use Inertia\Inertia;
 
 class InvoiceController extends Controller
 {
@@ -165,7 +165,7 @@ class InvoiceController extends Controller
         $issueInvoice->execute($invoice);
 
         return redirect()->route('invoices.show', $invoice)
-            ->with('success', "Invoice issued successfully.");
+            ->with('success', 'Invoice issued successfully.');
 
     }
 }

@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import AppLayout from '@/layouts/AppLayout.vue';
-import { Head, Link, router } from '@inertiajs/vue3';
-import { type BreadcrumbItem } from '@/types';
 import { Button } from '@/components/ui/button';
 import {
     Table,
@@ -11,6 +8,9 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import AppLayout from '@/layouts/AppLayout.vue';
+import type { BreadcrumbItem } from '@/types';
+import { Head, Link, router } from '@inertiajs/vue3';
 
 interface Customer {
     id: number;
@@ -88,20 +88,35 @@ const formatDate = (date: string) => {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        <TableRow v-for="customer in customers.data" :key="customer.id">
-                            <TableCell class="font-medium">{{ customer.name }}</TableCell>
+                        <TableRow
+                            v-for="customer in props.customers.data"
+                            :key="customer.id"
+                        >
+                            <TableCell class="font-medium">{{
+                                customer.name
+                            }}</TableCell>
                             <TableCell>{{ customer.email }}</TableCell>
                             <TableCell>{{ customer.phone || '-' }}</TableCell>
-                            <TableCell>{{ customer.document || '-' }}</TableCell>
+                            <TableCell>{{
+                                customer.document || '-'
+                            }}</TableCell>
                             <TableCell>{{ customer.invoices_count }}</TableCell>
-                            <TableCell>{{ formatDate(customer.created_at) }}</TableCell>
+                            <TableCell>{{
+                                formatDate(customer.created_at)
+                            }}</TableCell>
                             <TableCell class="text-right">
                                 <div class="flex justify-end gap-2">
                                     <Link :href="`/customers/${customer.id}`">
-                                        <Button variant="outline" size="sm">View</Button>
+                                        <Button variant="outline" size="sm"
+                                            >View</Button
+                                        >
                                     </Link>
-                                    <Link :href="`/customers/${customer.id}/edit`">
-                                        <Button variant="outline" size="sm">Edit</Button>
+                                    <Link
+                                        :href="`/customers/${customer.id}/edit`"
+                                    >
+                                        <Button variant="outline" size="sm"
+                                            >Edit</Button
+                                        >
                                     </Link>
                                     <Button
                                         variant="destructive"
@@ -118,14 +133,21 @@ const formatDate = (date: string) => {
                 </Table>
             </div>
 
-            <div v-if="customers.last_page > 1" class="flex justify-center gap-2">
+            <div
+                v-if="customers.last_page > 1"
+                class="flex justify-center gap-2"
+            >
                 <Link
                     v-for="page in customers.last_page"
                     :key="page"
                     :href="`/customers?page=${page}`"
                 >
                     <Button
-                        :variant="page === customers.current_page ? 'default' : 'outline'"
+                        :variant="
+                            page === customers.current_page
+                                ? 'default'
+                                : 'outline'
+                        "
                         size="sm"
                     >
                         {{ page }}

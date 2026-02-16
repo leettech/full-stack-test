@@ -12,16 +12,14 @@ class BankService
 
     public function __construct()
     {
-        $this->baseUrl = config('services.bank.url', 'http://localhost/dev-bank');
+        $this->baseUrl = config('services.bank.url', 'http://localhost/bank-dev');
     }
 
     /**
      * Generate a bank billet for the given invoice
      *
-     * @param int $invoiceId
-     * @param float $amount
-     * @param \Carbon\Carbon $dueDate
-     * @return array
+     * @param  \Carbon\Carbon  $dueDate
+     *
      * @throws \Exception
      */
     public function generateBillet(int $invoiceId, Customer $customer, float $amount, $dueDate): array
@@ -33,16 +31,17 @@ class BankService
                     'document' => $customer->document,
                     'amount' => $amount,
                     'due_date' => $dueDate->format('Y-m-d'),
+                    'token' => app(JWTService::class)->generateToken(),
                 ]);
 
-            if (!$response->successful()) {
+            if (! $response->successful()) {
                 Log::error('Bank billet generation failed', [
                     'invoice_id' => $invoiceId,
                     'status' => $response->status(),
                     'response' => $response->body(),
                 ]);
 
-                throw new \Exception('Failed to generate bank billet: ' . $response->body());
+                throw new \Exception('Failed to generate bank billet: '.$response->body());
             }
 
             $data = $response->json();
@@ -64,9 +63,6 @@ class BankService
 
     /**
      * Check billet status
-     *
-     * @param string $code
-     * @return array|null
      */
     public function getBillet(string $code): ?array
     {
