@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import AdminLayout from '@/layouts/AdminLayout.vue';
 import Pagination from '@/components/Pagination.vue';
+import AdminLayout from '@/layouts/AdminLayout.vue';
 import { User } from 'lucide-vue-next';
 
 defineProps(['users']);
@@ -19,28 +19,49 @@ defineProps(['users']);
             </div>
 
             <div class="space-y-3">
-              <ul role="list" class="divide-y divide-gray-100">
-                <li v-for="user in users.data" :key="user.email" class="flex justify-between gap-x-6 py-5">
-                  <div class="flex min-w-0 gap-x-4">
-                    <div class="min-w-0 flex-auto">
-                      <p class="text-sm/6 font-semibold text-gray-900">{{ user.name }}</p>
-                      <p class="mt-1 truncate text-xs/5 text-gray-500">{{ user.email }}</p>
-                    </div>
-                  </div>
-                  <div class="hidden shrink-0 sm:flex sm:flex-col sm:items-end">
-                    <p class="text-sm/6 text-gray-900">{{ user.role }}</p>
-                    <p class="mt-1 text-xs/5 text-gray-500">
-                      {{ user.verified ? 'Verificado' : 'Não verificado' }}
-                    </p>
-
-                  </div>
-                </li>
-              </ul>
+                <ul role="list" class="divide-y divide-gray-100">
+                    <li
+                        v-for="user in users.data"
+                        :key="user.email"
+                        class="flex justify-between gap-x-6 py-5"
+                    >
+                        <div class="flex min-w-0 gap-x-4">
+                            <div class="min-w-0 flex-auto">
+                                <p
+                                    class="text-sm/6 font-semibold text-gray-900"
+                                >
+                                    {{ user.name }}
+                                </p>
+                                <p
+                                    class="mt-1 truncate text-xs/5 text-gray-500"
+                                >
+                                    {{ user.email }}
+                                </p>
+                            </div>
+                        </div>
+                        <div
+                            class="hidden shrink-0 sm:flex sm:flex-col sm:items-end"
+                        >
+                            <p class="text-sm/6 text-gray-900">
+                                {{ user.role }}
+                            </p>
+                            <p class="mt-1 text-xs/5 text-gray-500">
+                                {{
+                                    user.verified
+                                        ? 'Verificado'
+                                        : 'Não verificado'
+                                }}
+                            </p>
+                        </div>
+                    </li>
+                </ul>
             </div>
 
-            <div v-if="users.data.length === 0" class="text-center py-12">
+            <div v-if="users.data.length === 0" class="py-12 text-center">
                 <User class="mx-auto h-12 w-12 text-muted-foreground/50" />
-                <h3 class="mt-4 text-lg font-semibold">Nenhum usuário encontrado</h3>
+                <h3 class="mt-4 text-lg font-semibold">
+                    Nenhum usuário encontrado
+                </h3>
                 <p class="text-muted-foreground">
                     Não há usuários cadastrados no sistema.
                 </p>
@@ -50,4 +71,3 @@ defineProps(['users']);
         </div>
     </AdminLayout>
 </template>
-

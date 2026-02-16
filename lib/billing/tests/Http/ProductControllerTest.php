@@ -1,9 +1,9 @@
 <?php
 
-use Lib\Billing\Events\CheckoutIntent;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Event;
 use Inertia\Testing\AssertableInertia as Assert;
+use Lib\Billing\Events\CheckoutIntent;
 use Tests\TestCase;
 
 use function Pest\Laravel\get;

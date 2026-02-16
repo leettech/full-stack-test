@@ -26,7 +26,6 @@ return new class extends Migration
 
             $table->foreignId('customer_id');
 
-
             $table->json('metadata')->nullable();
 
             // team

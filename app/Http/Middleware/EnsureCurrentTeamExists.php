@@ -23,6 +23,7 @@ class EnsureCurrentTeamExists
                 Auth::user()->switchTeam(Auth::user()->allTeams()->first());
             }
         }
+
         return $next($request);
     }
 }

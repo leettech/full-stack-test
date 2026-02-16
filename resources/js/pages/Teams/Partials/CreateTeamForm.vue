@@ -1,9 +1,9 @@
-<script setup>
-import { useForm } from '@inertiajs/vue3';
+<script lang="ts" setup>
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useForm } from '@inertiajs/vue3';
 
 const form = useForm({
     name: '',
@@ -23,9 +23,9 @@ const createTeam = () => {
             <div class="grid gap-2">
                 <Label>Team Owner</Label>
 
-                <div class="flex items-center mt-2">
+                <div class="mt-2 flex items-center">
                     <img
-                        class="object-cover w-12 h-12 rounded-full"
+                        class="h-12 w-12 rounded-full object-cover"
                         :src="$page.props.auth.user.profile_photo_url"
                         :alt="$page.props.auth.user.name"
                     />

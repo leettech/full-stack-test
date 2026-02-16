@@ -12,7 +12,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
-import { type NavItem } from '@/types';
+import type { NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
 import { LayoutGrid, Receipt, UserCheck } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
@@ -25,22 +25,20 @@ const mainNavItems: NavItem[] = [
         current: route().current('dashboard'),
     },
     {
-      title: 'Clientes',
-      href: route('customers.index'),
-      icon: UserCheck,
-      current: route().current('customers.*'),
+        title: 'Clientes',
+        href: route('customers.index'),
+        icon: UserCheck,
+        current: route().current('customers.*'),
     },
     {
-      title: 'Faturas',
-      href: route('invoices.index'),
-      icon: Receipt,
-      current: route().current('invoices.*'),
-    }
+        title: 'Faturas',
+        href: route('invoices.index'),
+        icon: Receipt,
+        current: route().current('invoices.*'),
+    },
 ];
 
-const footerNavItems: NavItem[] = [
-
-];
+const footerNavItems: NavItem[] = [];
 </script>
 
 <template>

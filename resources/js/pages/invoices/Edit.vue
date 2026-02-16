@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import AppLayout from '@/layouts/AppLayout.vue';
-import { Head, router, useForm } from '@inertiajs/vue3';
-import { type BreadcrumbItem } from '@/types';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -12,7 +10,9 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import AppLayout from '@/layouts/AppLayout.vue';
+import type { BreadcrumbItem } from '@/types';
+import { Head, router, useForm } from '@inertiajs/vue3';
 
 interface Customer {
     id: number;
@@ -127,7 +127,9 @@ const submit = () => {
                                 <Label for="customer_id">Customer</Label>
                                 <Select v-model="form.customer_id" required>
                                     <SelectTrigger>
-                                        <SelectValue placeholder="Select a customer" />
+                                        <SelectValue
+                                            placeholder="Select a customer"
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem
@@ -135,11 +137,16 @@ const submit = () => {
                                             :key="customer.id"
                                             :value="customer.id.toString()"
                                         >
-                                            {{ customer.name }} ({{ customer.email }})
+                                            {{ customer.name }} ({{
+                                                customer.email
+                                            }})
                                         </SelectItem>
                                     </SelectContent>
                                 </Select>
-                                <p v-if="form.errors.customer_id" class="text-sm text-destructive">
+                                <p
+                                    v-if="form.errors.customer_id"
+                                    class="text-sm text-destructive"
+                                >
                                     {{ form.errors.customer_id }}
                                 </p>
                             </div>
@@ -151,22 +158,46 @@ const submit = () => {
                                         <SelectValue />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="draft">Draft</SelectItem>
-                                        <SelectItem value="pending">Pending</SelectItem>
-                                        <SelectItem value="paid">Paid</SelectItem>
-                                        <SelectItem value="overdue">Overdue</SelectItem>
-                                        <SelectItem value="cancelled">Cancelled</SelectItem>
+                                        <SelectItem value="draft"
+                                            >Draft</SelectItem
+                                        >
+                                        <SelectItem value="pending"
+                                            >Pending</SelectItem
+                                        >
+                                        <SelectItem value="issued"
+                                            >Issued</SelectItem
+                                        >
+                                        <SelectItem value="paid"
+                                            >Paid</SelectItem
+                                        >
+                                        <SelectItem value="overdue"
+                                            >Overdue</SelectItem
+                                        >
+                                        <SelectItem value="cancelled"
+                                            >Cancelled</SelectItem
+                                        >
                                     </SelectContent>
                                 </Select>
-                                <p v-if="form.errors.status" class="text-sm text-destructive">
+                                <p
+                                    v-if="form.errors.status"
+                                    class="text-sm text-destructive"
+                                >
                                     {{ form.errors.status }}
                                 </p>
                             </div>
 
                             <div class="space-y-2">
                                 <Label for="due_date">Due Date</Label>
-                                <Input id="due_date" type="date" v-model="form.due_date" required />
-                                <p v-if="form.errors.due_date" class="text-sm text-destructive">
+                                <Input
+                                    id="due_date"
+                                    type="date"
+                                    v-model="form.due_date"
+                                    required
+                                />
+                                <p
+                                    v-if="form.errors.due_date"
+                                    class="text-sm text-destructive"
+                                >
                                     {{ form.errors.due_date }}
                                 </p>
                             </div>
@@ -178,7 +209,12 @@ const submit = () => {
                     <CardHeader>
                         <div class="flex items-center justify-between">
                             <CardTitle>Invoice Items</CardTitle>
-                            <Button type="button" @click="addItem" variant="outline" size="sm">
+                            <Button
+                                type="button"
+                                @click="addItem"
+                                variant="outline"
+                                size="sm"
+                            >
                                 Add Item
                             </Button>
                         </div>
@@ -190,7 +226,9 @@ const submit = () => {
                             class="space-y-4 rounded-lg border p-4"
                         >
                             <div class="flex justify-between">
-                                <h4 class="font-medium">Item {{ index + 1 }}</h4>
+                                <h4 class="font-medium">
+                                    Item {{ index + 1 }}
+                                </h4>
                                 <Button
                                     v-if="form.items.length > 1"
                                     type="button"
@@ -211,20 +249,31 @@ const submit = () => {
                                         required
                                     />
                                     <p
-                                        v-if="form.errors[`items.${index}.title`]"
+                                        v-if="
+                                            form.errors[`items.${index}.title`]
+                                        "
                                         class="text-sm text-destructive"
                                     >
-                                        {{ form.errors[`items.${index}.title`] }}
+                                        {{
+                                            form.errors[`items.${index}.title`]
+                                        }}
                                     </p>
                                 </div>
 
                                 <div class="space-y-2">
-                                    <Label :for="`subtitle_${index}`">Subtitle (Optional)</Label>
-                                    <Input :id="`subtitle_${index}`" v-model="item.subtitle" />
+                                    <Label :for="`subtitle_${index}`"
+                                        >Subtitle (Optional)</Label
+                                    >
+                                    <Input
+                                        :id="`subtitle_${index}`"
+                                        v-model="item.subtitle"
+                                    />
                                 </div>
 
                                 <div class="space-y-2">
-                                    <Label :for="`quantity_${index}`">Quantity</Label>
+                                    <Label :for="`quantity_${index}`"
+                                        >Quantity</Label
+                                    >
                                     <Input
                                         :id="`quantity_${index}`"
                                         type="number"
@@ -233,15 +282,25 @@ const submit = () => {
                                         required
                                     />
                                     <p
-                                        v-if="form.errors[`items.${index}.quantity`]"
+                                        v-if="
+                                            form.errors[
+                                                `items.${index}.quantity`
+                                            ]
+                                        "
                                         class="text-sm text-destructive"
                                     >
-                                        {{ form.errors[`items.${index}.quantity`] }}
+                                        {{
+                                            form.errors[
+                                                `items.${index}.quantity`
+                                            ]
+                                        }}
                                     </p>
                                 </div>
 
                                 <div class="space-y-2">
-                                    <Label :for="`unit_price_${index}`">Unit Price (cents)</Label>
+                                    <Label :for="`unit_price_${index}`"
+                                        >Unit Price (cents)</Label
+                                    >
                                     <Input
                                         :id="`unit_price_${index}`"
                                         type="number"
@@ -250,18 +309,32 @@ const submit = () => {
                                         required
                                     />
                                     <p
-                                        v-if="form.errors[`items.${index}.unit_price`]"
+                                        v-if="
+                                            form.errors[
+                                                `items.${index}.unit_price`
+                                            ]
+                                        "
                                         class="text-sm text-destructive"
                                     >
-                                        {{ form.errors[`items.${index}.unit_price`] }}
+                                        {{
+                                            form.errors[
+                                                `items.${index}.unit_price`
+                                            ]
+                                        }}
                                     </p>
                                 </div>
                             </div>
 
                             <div class="text-right">
-                                <span class="text-sm text-muted-foreground">Subtotal: </span>
+                                <span class="text-sm text-muted-foreground"
+                                    >Subtotal:
+                                </span>
                                 <span class="font-medium">
-                                    {{ formatCurrency(item.quantity * item.unit_price) }}
+                                    {{
+                                        formatCurrency(
+                                            item.quantity * item.unit_price,
+                                        )
+                                    }}
                                 </span>
                             </div>
                         </div>

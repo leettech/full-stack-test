@@ -1,10 +1,7 @@
 <script setup lang="ts">
-import AppLayout from '@/layouts/AppLayout.vue';
-import { Head, Link, router } from '@inertiajs/vue3';
-import { type BreadcrumbItem } from '@/types';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import {
     Table,
     TableBody,
@@ -13,6 +10,11 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import AppLayout from '@/layouts/AppLayout.vue';
+import type { BreadcrumbItem } from '@/types';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
+import { useEcho } from '@laravel/echo-vue';
+import { ref } from 'vue';
 
 interface InvoiceItem {
     id: number;
@@ -86,6 +88,7 @@ const formatCurrency = (amount: number) => {
 
 const formatDate = (date: string) => {
     return new Date(date).toLocaleDateString('en-US', {
+        timeZone: 'UTC',
         year: 'numeric',
         month: 'long',
         day: 'numeric',
@@ -98,13 +101,40 @@ const deleteInvoice = () => {
     }
 };
 
+const showCard = ref(false);
+const code = ref('');
+const barcode = ref('');
+const expiresAt = ref('');
+
 const issueInvoice = () => {
-    if (confirm('Are you sure you want to issue this invoice? This will generate a bank billet.')) {
-        router.post(`/invoices/${props.invoice.id}/issue`, {}, {
-            preserveScroll: true,
-        });
+    if (
+        confirm(
+            'Are you sure you want to issue this invoice? This will generate a bank billet.',
+        )
+    ) {
+        router.post(
+            `/invoices/${props.invoice.id}/issue`,
+            {},
+            {
+                preserveScroll: true,
+            },
+        );
+
+        showCard.value = true;
     }
 };
+
+useEcho('billet-code', 'BilletCodeEvent', (e) => {
+    const invoiceId = usePage().url.split('/').pop();
+
+    const { bankBillet: data } = e;
+
+    if (data.invoice_id == invoiceId) {
+        code.value = data.code;
+        barcode.value = data.barcode;
+        expiresAt.value = data.expires_at;
+    }
+});
 </script>
 
 <template>
@@ -114,14 +144,21 @@ const issueInvoice = () => {
         <div class="space-y-6 p-4">
             <div class="flex items-center justify-between">
                 <div>
-                    <h1 class="text-3xl font-bold">Invoice {{ invoice.code }}</h1>
-                    <Badge :variant="getStatusColor(invoice.status)" class="mt-2">
+                    <h1 class="text-3xl font-bold">
+                        Invoice {{ invoice.code }}
+                    </h1>
+                    <Badge
+                        :variant="getStatusColor(invoice.status)"
+                        class="mt-2"
+                    >
                         {{ invoice.status }}
                     </Badge>
                 </div>
                 <div class="flex gap-2">
                     <Button
-                        v-if="invoice.status !== 'issued' && !invoice.bank_billet"
+                        v-if="
+                            invoice.status !== 'issued' && !invoice.bank_billet
+                        "
                         variant="default"
                         @click="issueInvoice"
                     >
@@ -130,7 +167,9 @@ const issueInvoice = () => {
                     <Link :href="`/invoices/${invoice.id}/edit`">
                         <Button variant="outline">Edit</Button>
                     </Link>
-                    <Button variant="destructive" @click="deleteInvoice">Delete</Button>
+                    <Button variant="destructive" @click="deleteInvoice"
+                        >Delete</Button
+                    >
                 </div>
             </div>
 
@@ -141,20 +180,36 @@ const issueInvoice = () => {
                     </CardHeader>
                     <CardContent class="space-y-2">
                         <div>
-                            <div class="text-sm text-muted-foreground">Name</div>
-                            <div class="font-medium">{{ invoice.customer.name }}</div>
+                            <div class="text-sm text-muted-foreground">
+                                Name
+                            </div>
+                            <div class="font-medium">
+                                {{ invoice.customer.name }}
+                            </div>
                         </div>
                         <div>
-                            <div class="text-sm text-muted-foreground">Email</div>
-                            <div class="font-medium">{{ invoice.customer.email }}</div>
+                            <div class="text-sm text-muted-foreground">
+                                Email
+                            </div>
+                            <div class="font-medium">
+                                {{ invoice.customer.email }}
+                            </div>
                         </div>
                         <div v-if="invoice.customer.phone">
-                            <div class="text-sm text-muted-foreground">Phone</div>
-                            <div class="font-medium">{{ invoice.customer.phone }}</div>
+                            <div class="text-sm text-muted-foreground">
+                                Phone
+                            </div>
+                            <div class="font-medium">
+                                {{ invoice.customer.phone }}
+                            </div>
                         </div>
                         <div v-if="invoice.customer.address">
-                            <div class="text-sm text-muted-foreground">Address</div>
-                            <div class="font-medium">{{ invoice.customer.address }}</div>
+                            <div class="text-sm text-muted-foreground">
+                                Address
+                            </div>
+                            <div class="font-medium">
+                                {{ invoice.customer.address }}
+                            </div>
                         </div>
                     </CardContent>
                 </Card>
@@ -165,19 +220,33 @@ const issueInvoice = () => {
                     </CardHeader>
                     <CardContent class="space-y-2">
                         <div>
-                            <div class="text-sm text-muted-foreground">Issue Date</div>
-                            <div class="font-medium">{{ formatDate(invoice.issue_date) }}</div>
+                            <div class="text-sm text-muted-foreground">
+                                Issue Date
+                            </div>
+                            <div class="font-medium">
+                                {{ formatDate(invoice.issue_date) }}
+                            </div>
                         </div>
                         <div>
-                            <div class="text-sm text-muted-foreground">Due Date</div>
-                            <div class="font-medium">{{ formatDate(invoice.due_date) }}</div>
+                            <div class="text-sm text-muted-foreground">
+                                Due Date
+                            </div>
+                            <div class="font-medium">
+                                {{ formatDate(invoice.due_date) }}
+                            </div>
                         </div>
                         <div v-if="invoice.payment_date">
-                            <div class="text-sm text-muted-foreground">Payment Date</div>
-                            <div class="font-medium">{{ formatDate(invoice.payment_date) }}</div>
+                            <div class="text-sm text-muted-foreground">
+                                Payment Date
+                            </div>
+                            <div class="font-medium">
+                                {{ formatDate(invoice.payment_date) }}
+                            </div>
                         </div>
                         <div>
-                            <div class="text-sm text-muted-foreground">Total Amount</div>
+                            <div class="text-sm text-muted-foreground">
+                                Total Amount
+                            </div>
                             <div class="text-2xl font-bold">
                                 {{ formatCurrency(invoice.amount) }}
                             </div>
@@ -192,21 +261,70 @@ const issueInvoice = () => {
                 </CardHeader>
                 <CardContent class="space-y-4">
                     <div>
-                        <div class="text-sm text-muted-foreground">Billet Code</div>
-                        <div class="font-mono font-medium text-lg">{{ invoice.bank_billet.code }}</div>
+                        <div class="text-sm text-muted-foreground">
+                            Billet Code
+                        </div>
+                        <div
+                            v-if="invoice.bank_billet.code"
+                            class="font-mono text-lg font-medium"
+                        >
+                            {{ invoice.bank_billet.code }}
+                        </div>
                     </div>
                     <div>
                         <div class="text-sm text-muted-foreground">Barcode</div>
-                        <div v-if="invoice.bank_billet.barcode" class="font-mono text-sm break-all select-all bg-muted p-2 rounded">
+                        <div
+                            v-if="invoice.bank_billet.barcode"
+                            class="rounded bg-muted p-2 font-mono text-sm break-all select-all"
+                        >
                             {{ invoice.bank_billet.barcode }}
                         </div>
-                        <div v-else class="text-sm text-muted-foreground italic">
+                        <div
+                            v-else
+                            class="text-sm text-muted-foreground italic"
+                        >
                             Generating barcode...
                         </div>
                     </div>
                     <div v-if="invoice.bank_billet.expires_at">
-                        <div class="text-sm text-muted-foreground">Expires At</div>
-                        <div class="font-medium">{{ formatDate(invoice.bank_billet.expires_at) }}</div>
+                        <div class="text-sm text-muted-foreground">
+                            Expires At
+                        </div>
+                        <div class="font-medium">
+                            {{ formatDate(invoice.bank_billet.expires_at) }}
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+
+            <Card v-show="showCard">
+                <CardHeader>
+                    <CardTitle>Bank Billet Information</CardTitle>
+                </CardHeader>
+                <CardContent class="space-y-4">
+                    <div>
+                        <div class="text-sm text-muted-foreground">
+                            Billet Code
+                        </div>
+                        <div class="font-mono text-lg font-medium">
+                            {{ code ? code : 'Generating code...' }}
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-sm text-muted-foreground">Barcode</div>
+                        <div
+                            class="rounded bg-muted p-2 font-mono text-sm break-all select-all"
+                        >
+                            {{ barcode ? barcode : 'Generating barcode...' }}
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-sm text-muted-foreground">
+                            Expires At
+                        </div>
+                        <div class="font-medium">
+                            {{ expiresAt ? formatDate(expiresAt) : '' }}
+                        </div>
                     </div>
                 </CardContent>
             </Card>
@@ -220,22 +338,36 @@ const issueInvoice = () => {
                         <TableHeader>
                             <TableRow>
                                 <TableHead>Description</TableHead>
-                                <TableHead class="text-right">Quantity</TableHead>
-                                <TableHead class="text-right">Unit Price</TableHead>
+                                <TableHead class="text-right"
+                                    >Quantity</TableHead
+                                >
+                                <TableHead class="text-right"
+                                    >Unit Price</TableHead
+                                >
                                 <TableHead class="text-right">Amount</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            <TableRow v-for="item in invoice.invoice_items" :key="item.id">
+                            <TableRow
+                                v-for="item in invoice.invoice_items"
+                                :key="item.id"
+                            >
                                 <TableCell>
                                     <div>
-                                        <div class="font-medium">{{ item.title }}</div>
-                                        <div v-if="item.subtitle" class="text-sm text-muted-foreground">
+                                        <div class="font-medium">
+                                            {{ item.title }}
+                                        </div>
+                                        <div
+                                            v-if="item.subtitle"
+                                            class="text-sm text-muted-foreground"
+                                        >
                                             {{ item.subtitle }}
                                         </div>
                                     </div>
                                 </TableCell>
-                                <TableCell class="text-right">{{ item.quantity }}</TableCell>
+                                <TableCell class="text-right">{{
+                                    item.quantity
+                                }}</TableCell>
                                 <TableCell class="text-right">
                                     {{ formatCurrency(item.unit_price) }}
                                 </TableCell>

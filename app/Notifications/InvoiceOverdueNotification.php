@@ -17,8 +17,7 @@ class InvoiceOverdueNotification extends Notification implements ShouldQueue
      */
     public function __construct(
         public Invoice $invoice
-    ) {
-    }
+    ) {}
 
     /**
      * Get the notification's delivery channels.
@@ -38,17 +37,17 @@ class InvoiceOverdueNotification extends Notification implements ShouldQueue
         $daysOverdue = now()->diffInDays($this->invoice->due_date);
 
         return (new MailMessage)
-            ->subject('Payment Overdue - Invoice ' . $this->invoice->code)
-            ->greeting('Hello ' . $notifiable->name . ',')
-            ->line('This is a reminder that payment for invoice **' . $this->invoice->code . '** is overdue.')
+            ->subject('Payment Overdue - Invoice '.$this->invoice->code)
+            ->greeting('Hello '.$notifiable->name.',')
+            ->line('This is a reminder that payment for invoice **'.$this->invoice->code.'** is overdue.')
             ->line('**Invoice Details:**')
-            ->line('Invoice Code: ' . $this->invoice->code)
-            ->line('Amount Due: $' . number_format($this->invoice->amount / 100, 2))
-            ->line('Due Date: ' . $this->invoice->due_date->format('F j, Y'))
-            ->line('Days Overdue: ' . $daysOverdue . ' days')
-            ->action('View Invoice', url('/invoices/' . $this->invoice->id))
+            ->line('Invoice Code: '.$this->invoice->code)
+            ->line('Amount Due: $'.number_format($this->invoice->amount / 100, 2))
+            ->line('Due Date: '.$this->invoice->due_date->format('F j, Y'))
+            ->line('Days Overdue: '.$daysOverdue.' days')
+            ->action('View Invoice', url('/invoices/'.$this->invoice->id))
             ->line('Please arrange payment as soon as possible to avoid any service interruption.')
-            ->salutation('Best regards, ' . config('app.name'));
+            ->salutation('Best regards, '.config('app.name'));
     }
 
     /**

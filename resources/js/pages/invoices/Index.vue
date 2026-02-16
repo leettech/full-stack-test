@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import AppLayout from '@/layouts/AppLayout.vue';
-import { Head, Link, router } from '@inertiajs/vue3';
-import { type BreadcrumbItem } from '@/types';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
     Table,
@@ -11,7 +9,9 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
-import { Badge } from '@/components/ui/badge';
+import AppLayout from '@/layouts/AppLayout.vue';
+import type { BreadcrumbItem } from '@/types';
+import { Head, Link, router } from '@inertiajs/vue3';
 
 interface InvoiceItem {
     id: number;
@@ -77,6 +77,7 @@ const formatCurrency = (amount: number) => {
 
 const formatDate = (date: string) => {
     return new Date(date).toLocaleDateString('en-US', {
+        timeZone: 'UTC',
         year: 'numeric',
         month: 'short',
         day: 'numeric',
@@ -116,31 +117,52 @@ const deleteInvoice = (id: number) => {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        <TableRow v-for="invoice in invoices.data" :key="invoice.id">
-                            <TableCell class="font-medium">{{ invoice.code }}</TableCell>
+                        <TableRow
+                            v-for="invoice in props.invoices.data"
+                            :key="invoice.id"
+                        >
+                            <TableCell class="font-medium">{{
+                                invoice.code
+                            }}</TableCell>
                             <TableCell>
                                 <div>
-                                    <div class="font-medium">{{ invoice.customer.name }}</div>
+                                    <div class="font-medium">
+                                        {{ invoice.customer.name }}
+                                    </div>
                                     <div class="text-sm text-muted-foreground">
                                         {{ invoice.customer.email }}
                                     </div>
                                 </div>
                             </TableCell>
-                            <TableCell>{{ formatCurrency(invoice.amount) }}</TableCell>
+                            <TableCell>{{
+                                formatCurrency(invoice.amount)
+                            }}</TableCell>
                             <TableCell>
-                                <Badge :variant="getStatusColor(invoice.status)">
+                                <Badge
+                                    :variant="getStatusColor(invoice.status)"
+                                >
                                     {{ invoice.status }}
                                 </Badge>
                             </TableCell>
-                            <TableCell>{{ formatDate(invoice.issue_date) }}</TableCell>
-                            <TableCell>{{ formatDate(invoice.due_date) }}</TableCell>
+                            <TableCell>{{
+                                formatDate(invoice.issue_date)
+                            }}</TableCell>
+                            <TableCell>{{
+                                formatDate(invoice.due_date)
+                            }}</TableCell>
                             <TableCell class="text-right">
                                 <div class="flex justify-end gap-2">
                                     <Link :href="`/invoices/${invoice.id}`">
-                                        <Button variant="outline" size="sm">View</Button>
+                                        <Button variant="outline" size="sm"
+                                            >View</Button
+                                        >
                                     </Link>
-                                    <Link :href="`/invoices/${invoice.id}/edit`">
-                                        <Button variant="outline" size="sm">Edit</Button>
+                                    <Link
+                                        :href="`/invoices/${invoice.id}/edit`"
+                                    >
+                                        <Button variant="outline" size="sm"
+                                            >Edit</Button
+                                        >
                                     </Link>
                                     <Button
                                         variant="destructive"
@@ -156,14 +178,21 @@ const deleteInvoice = (id: number) => {
                 </Table>
             </div>
 
-            <div v-if="invoices.last_page > 1" class="flex justify-center gap-2">
+            <div
+                v-if="invoices.last_page > 1"
+                class="flex justify-center gap-2"
+            >
                 <Link
                     v-for="page in invoices.last_page"
                     :key="page"
                     :href="`/invoices?page=${page}`"
                 >
                     <Button
-                        :variant="page === invoices.current_page ? 'default' : 'outline'"
+                        :variant="
+                            page === invoices.current_page
+                                ? 'default'
+                                : 'outline'
+                        "
                         size="sm"
                     >
                         {{ page }}

@@ -1,8 +1,8 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Laravel\Fortify\Features;
-use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -14,15 +14,15 @@ Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
     'verified',
-])->group(function() {
+])->group(function () {
     Route::impersonate();
 
     Route::prefix('a/admin')
         ->name('admin.')
-        ->middleware(\App\Http\Middleware\FeatureAuthorizationMiddleware::class . ':admin')
+        ->middleware(\App\Http\Middleware\FeatureAuthorizationMiddleware::class.':admin')
         ->group(base_path('routes/admin.php'));
 
-    Route::get('dashboard', fn() => inertia('Dashboard'))->name('dashboard');
+    Route::get('dashboard', fn () => inertia('Dashboard'))->name('dashboard');
 
     Route::resource('invoices', \App\Http\Controllers\InvoiceController::class);
     Route::post('invoices/{invoice}/issue', [\App\Http\Controllers\InvoiceController::class, 'issue'])

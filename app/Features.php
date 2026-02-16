@@ -2,8 +2,8 @@
 
 namespace App;
 
-use App\Models\User;
 use App\Features\Admin;
+use App\Models\User;
 
 class Features
 {
@@ -27,7 +27,7 @@ class Features
      * Determine if the given request has access to the feature.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param string  $name Feature name
+     * @param  string  $name  Feature name
      * @return bool
      */
     public static function check($request, string $name)
@@ -38,8 +38,8 @@ class Features
     /**
      * Prepare the feature for usage.
      *
-     * @param \Illuminate\Http\Request  $request
-     * @param string  $name Feature name
+     * @param  \Illuminate\Http\Request  $request
+     * @param  string  $name  Feature name
      */
     public static function prepareForUsage($request, string $name)
     {

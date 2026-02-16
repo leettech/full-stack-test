@@ -17,7 +17,7 @@ class UserController extends Controller
             'users' => User::query()
                 ->paginate(10)
                 ->onEachSide(2)
-                ->withQueryString()
+                ->withQueryString(),
         ]);
     }
 

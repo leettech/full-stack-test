@@ -1,11 +1,7 @@
-<script setup>
-import { ref } from 'vue';
-import { router, useForm, usePage } from '@inertiajs/vue3';
+<script lang="ts" setup>
 import HeadingSmall from '@/components/HeadingSmall.vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import {
     Dialog,
     DialogClose,
@@ -15,6 +11,10 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { router, useForm, usePage } from '@inertiajs/vue3';
+import { ref } from 'vue';
 
 const props = defineProps({
     team: Object,
@@ -62,10 +62,13 @@ const manageRole = (teamMember) => {
 };
 
 const updateRole = () => {
-    updateRoleForm.put(route('team-members.update', [props.team, managingRoleFor.value]), {
-        preserveScroll: true,
-        onSuccess: () => (currentlyManagingRole.value = false),
-    });
+    updateRoleForm.put(
+        route('team-members.update', [props.team, managingRoleFor.value]),
+        {
+            preserveScroll: true,
+            onSuccess: () => (currentlyManagingRole.value = false),
+        },
+    );
 };
 
 const confirmLeavingTeam = () => {
@@ -73,7 +76,9 @@ const confirmLeavingTeam = () => {
 };
 
 const leaveTeam = () => {
-    leaveTeamForm.delete(route('team-members.destroy', [props.team, page.props.auth.user]));
+    leaveTeamForm.delete(
+        route('team-members.destroy', [props.team, page.props.auth.user]),
+    );
 };
 
 const confirmTeamMemberRemoval = (teamMember) => {
@@ -81,12 +86,18 @@ const confirmTeamMemberRemoval = (teamMember) => {
 };
 
 const removeTeamMember = () => {
-    removeTeamMemberForm.delete(route('team-members.destroy', [props.team, teamMemberBeingRemoved.value]), {
-        errorBag: 'removeTeamMember',
-        preserveScroll: true,
-        preserveState: true,
-        onSuccess: () => (teamMemberBeingRemoved.value = null),
-    });
+    removeTeamMemberForm.delete(
+        route('team-members.destroy', [
+            props.team,
+            teamMemberBeingRemoved.value,
+        ]),
+        {
+            errorBag: 'removeTeamMember',
+            preserveScroll: true,
+            preserveState: true,
+            onSuccess: () => (teamMemberBeingRemoved.value = null),
+        },
+    );
 };
 
 const displayableRole = (role) => {
@@ -99,13 +110,19 @@ const displayableRole = (role) => {
         <div v-if="userPermissions.canAddTeamMembers" class="space-y-6">
             <HeadingSmall
                 :title="$t('Add Team Member')"
-                :description="$t('Add a new team member to your team, allowing them to collaborate with you.')"
+                :description="
+                    $t(
+                        'Add a new team member to your team, allowing them to collaborate with you.',
+                    )
+                "
             />
 
             <form @submit.prevent="addTeamMember" class="space-y-6">
                 <p class="text-sm text-muted-foreground">
                     {{
-                        $t('Please provide the email address of the person you would like to add to this team.')
+                        $t(
+                            'Please provide the email address of the person you would like to add to this team.',
+                        )
                     }}
                 </p>
 
@@ -117,42 +134,60 @@ const displayableRole = (role) => {
                         v-model="addTeamMemberForm.email"
                         type="email"
                     />
-                    <InputError :message="addTeamMemberForm.errors.email" class="mt-2" />
+                    <InputError
+                        :message="addTeamMemberForm.errors.email"
+                        class="mt-2"
+                    />
                 </div>
 
                 <!-- Role -->
                 <div v-if="availableRoles.length > 0" class="grid gap-2">
                     <Label for="roles">Departamento</Label>
-                    <InputError :message="addTeamMemberForm.errors.role" class="mt-2" />
+                    <InputError
+                        :message="addTeamMemberForm.errors.role"
+                        class="mt-2"
+                    />
 
-                    <div class="relative z-0 border border-gray-200 rounded-lg cursor-pointer">
+                    <div
+                        class="relative z-0 cursor-pointer rounded-lg border border-gray-200"
+                    >
                         <button
                             v-for="(role, i) in availableRoles"
                             :key="role.key"
                             type="button"
-                            class="relative px-4 py-3 inline-flex w-full rounded-lg focus:z-10 focus:outline-none focus:border-accent-500 focus:ring-2 focus:ring-accent-500"
+                            class="focus:border-accent-500 focus:ring-accent-500 relative inline-flex w-full rounded-lg px-4 py-3 focus:z-10 focus:ring-2 focus:outline-none"
                             :class="{
-                                'border-t border-gray-200 focus:border-none rounded-t-none': i > 0,
-                                'rounded-b-none': i != Object.keys(availableRoles).length - 1,
+                                'rounded-t-none border-t border-gray-200 focus:border-none':
+                                    i > 0,
+                                'rounded-b-none':
+                                    i != Object.keys(availableRoles).length - 1,
                             }"
                             @click="addTeamMemberForm.role = role.key"
                         >
                             <div
                                 :class="{
-                                    'opacity-50': addTeamMemberForm.role && addTeamMemberForm.role != role.key,
+                                    'opacity-50':
+                                        addTeamMemberForm.role &&
+                                        addTeamMemberForm.role != role.key,
                                 }"
                             >
                                 <!-- Role Name -->
                                 <div class="flex items-center">
                                     <div
                                         class="text-sm text-gray-600"
-                                        :class="{ 'font-semibold': addTeamMemberForm.role == role.key }"
+                                        :class="{
+                                            'font-semibold':
+                                                addTeamMemberForm.role ==
+                                                role.key,
+                                        }"
                                     >
                                         {{ role.name }}
                                     </div>
 
                                     <svg
-                                        v-if="addTeamMemberForm.role == role.key"
+                                        v-if="
+                                            addTeamMemberForm.role == role.key
+                                        "
                                         class="ms-2 h-5 w-5 text-green-400"
                                         xmlns="http://www.w3.org/2000/svg"
                                         fill="none"
@@ -169,7 +204,9 @@ const displayableRole = (role) => {
                                 </div>
 
                                 <!-- Role Description -->
-                                <div class="mt-2 text-xs text-gray-600 text-start">
+                                <div
+                                    class="mt-2 text-start text-xs text-gray-600"
+                                >
                                     {{ role.description }}
                                 </div>
                             </div>
@@ -178,9 +215,7 @@ const displayableRole = (role) => {
                 </div>
 
                 <div class="flex items-center gap-4">
-                    <Button
-                        :disabled="addTeamMemberForm.processing"
-                    >
+                    <Button :disabled="addTeamMemberForm.processing">
                         {{ $t('Add') }}
                     </Button>
 
@@ -190,7 +225,10 @@ const displayableRole = (role) => {
                         leave-active-class="transition ease-in-out"
                         leave-to-class="opacity-0"
                     >
-                        <p v-show="addTeamMemberForm.recentlySuccessful" class="text-sm text-muted-foreground">
+                        <p
+                            v-show="addTeamMemberForm.recentlySuccessful"
+                            class="text-sm text-muted-foreground"
+                        >
                             {{ $t('Added.') }}
                         </p>
                     </Transition>
@@ -198,12 +236,20 @@ const displayableRole = (role) => {
             </form>
         </div>
 
-        <div v-if="team.team_invitations.length > 0 && userPermissions.canAddTeamMembers" class="space-y-6">
+        <div
+            v-if="
+                team.team_invitations.length > 0 &&
+                userPermissions.canAddTeamMembers
+            "
+            class="space-y-6"
+        >
             <HeadingSmall
                 :title="$t('Pending Team Invitations')"
-                :description="$t(
-                    'These people have been invited to your team and have been sent an invitation email. They may join the team by accepting the email invitation.',
-                )"
+                :description="
+                    $t(
+                        'These people have been invited to your team and have been sent an invitation email. They may join the team by accepting the email invitation.',
+                    )
+                "
             />
 
             <div class="space-y-4">
@@ -220,7 +266,7 @@ const displayableRole = (role) => {
                         <!-- Cancel Team Invitation -->
                         <button
                             v-if="userPermissions.canRemoveTeamMembers"
-                            class="cursor-pointer ms-6 text-sm text-red-500 focus:outline-none hover:text-red-600"
+                            class="ms-6 cursor-pointer text-sm text-red-500 hover:text-red-600 focus:outline-none"
                             @click="cancelTeamInvitation(invitation)"
                         >
                             {{ $t('Cancel') }}
@@ -233,14 +279,20 @@ const displayableRole = (role) => {
         <div v-if="team.users.length > 0" class="space-y-6">
             <HeadingSmall
                 :title="$t('Team Members')"
-                :description="$t('All of the people that are part of this team.')"
+                :description="
+                    $t('All of the people that are part of this team.')
+                "
             />
 
             <div class="space-y-4">
-                <div v-for="user in team.users" :key="user.id" class="flex items-center justify-between">
+                <div
+                    v-for="user in team.users"
+                    :key="user.id"
+                    class="flex items-center justify-between"
+                >
                     <div class="flex items-center">
                         <img
-                            class="w-8 h-8 rounded-full object-cover"
+                            class="h-8 w-8 rounded-full object-cover"
                             :src="user.profile_photo_url"
                             :alt="user.name"
                         />
@@ -252,21 +304,27 @@ const displayableRole = (role) => {
                     <div class="flex items-center">
                         <!-- Manage Team Member Role -->
                         <button
-                            v-if="userPermissions.canUpdateTeamMembers && availableRoles.length"
+                            v-if="
+                                userPermissions.canUpdateTeamMembers &&
+                                availableRoles.length
+                            "
                             class="ms-2 text-sm text-muted-foreground underline hover:text-foreground"
                             @click="manageRole(user)"
                         >
                             {{ displayableRole(user.membership.role) }}
                         </button>
 
-                        <div v-else-if="availableRoles.length" class="ms-2 text-sm text-muted-foreground">
+                        <div
+                            v-else-if="availableRoles.length"
+                            class="ms-2 text-sm text-muted-foreground"
+                        >
                             {{ displayableRole(user.membership.role) }}
                         </div>
 
                         <!-- Leave Team -->
                         <button
                             v-if="$page.props.auth.user.id === user.id"
-                            class="cursor-pointer ms-6 text-sm text-red-500 hover:text-red-600"
+                            class="ms-6 cursor-pointer text-sm text-red-500 hover:text-red-600"
                             @click="confirmLeavingTeam"
                         >
                             {{ $t('Leave Team') }}
@@ -275,7 +333,7 @@ const displayableRole = (role) => {
                         <!-- Remove Team Member -->
                         <button
                             v-else-if="userPermissions.canRemoveTeamMembers"
-                            class="cursor-pointer ms-6 text-sm text-red-500 hover:text-red-600"
+                            class="ms-6 cursor-pointer text-sm text-red-500 hover:text-red-600"
                             @click="confirmTeamMemberRemoval(user)"
                         >
                             {{ $t('Remove') }}
@@ -286,31 +344,49 @@ const displayableRole = (role) => {
         </div>
 
         <!-- Role Management Modal -->
-        <Dialog :open="currentlyManagingRole" @update:open="currentlyManagingRole = $event">
+        <Dialog
+            :open="currentlyManagingRole"
+            @update:open="currentlyManagingRole = $event"
+        >
             <DialogContent>
                 <DialogHeader>
                     <DialogTitle>{{ $t('Manage Role') }}</DialogTitle>
                 </DialogHeader>
 
                 <div v-if="managingRoleFor">
-                    <div class="relative z-0 mt-1 border border-gray-200 rounded-lg cursor-pointer">
+                    <div
+                        class="relative z-0 mt-1 cursor-pointer rounded-lg border border-gray-200"
+                    >
                         <button
                             v-for="(role, i) in availableRoles"
                             :key="role.key"
                             type="button"
-                            class="relative px-4 py-3 inline-flex w-full rounded-lg focus:z-10 focus:outline-none focus:border-accent-500 focus:ring-2 focus:ring-accent-500"
+                            class="focus:border-accent-500 focus:ring-accent-500 relative inline-flex w-full rounded-lg px-4 py-3 focus:z-10 focus:ring-2 focus:outline-none"
                             :class="{
-                                'border-t border-gray-200 focus:border-none rounded-t-none': i > 0,
-                                'rounded-b-none': i !== Object.keys(availableRoles).length - 1,
+                                'rounded-t-none border-t border-gray-200 focus:border-none':
+                                    i > 0,
+                                'rounded-b-none':
+                                    i !==
+                                    Object.keys(availableRoles).length - 1,
                             }"
                             @click="updateRoleForm.role = role.key"
                         >
-                            <div :class="{ 'opacity-50': updateRoleForm.role && updateRoleForm.role !== role.key }">
+                            <div
+                                :class="{
+                                    'opacity-50':
+                                        updateRoleForm.role &&
+                                        updateRoleForm.role !== role.key,
+                                }"
+                            >
                                 <!-- Role Name -->
                                 <div class="flex items-center">
                                     <div
                                         class="text-sm text-gray-600"
-                                        :class="{ 'font-semibold': updateRoleForm.role === role.key }"
+                                        :class="{
+                                            'font-semibold':
+                                                updateRoleForm.role ===
+                                                role.key,
+                                        }"
                                     >
                                         {{ role.name }}
                                     </div>
@@ -357,11 +433,16 @@ const displayableRole = (role) => {
         </Dialog>
 
         <!-- Leave Team Confirmation Modal -->
-        <Dialog :open="confirmingLeavingTeam" @update:open="confirmingLeavingTeam = $event">
+        <Dialog
+            :open="confirmingLeavingTeam"
+            @update:open="confirmingLeavingTeam = $event"
+        >
             <DialogContent>
                 <DialogHeader>
                     <DialogTitle>{{ $t('Leave Team') }}</DialogTitle>
-                    <DialogDescription>{{ $t('Are you sure you would like to leave this team?') }}</DialogDescription>
+                    <DialogDescription>{{
+                        $t('Are you sure you would like to leave this team?')
+                    }}</DialogDescription>
                 </DialogHeader>
 
                 <DialogFooter class="gap-2">
@@ -381,11 +462,18 @@ const displayableRole = (role) => {
         </Dialog>
 
         <!-- Remove Team Member Confirmation Modal -->
-        <Dialog :open="!!teamMemberBeingRemoved" @update:open="(val) => !val && (teamMemberBeingRemoved = null)">
+        <Dialog
+            :open="!!teamMemberBeingRemoved"
+            @update:open="(val) => !val && (teamMemberBeingRemoved = null)"
+        >
             <DialogContent>
                 <DialogHeader>
                     <DialogTitle>{{ $t('Remove Team Member') }}</DialogTitle>
-                    <DialogDescription>{{ $t('Are you sure you would like to remove this person from the team?') }}</DialogDescription>
+                    <DialogDescription>{{
+                        $t(
+                            'Are you sure you would like to remove this person from the team?',
+                        )
+                    }}</DialogDescription>
                 </DialogHeader>
 
                 <DialogFooter class="gap-2">

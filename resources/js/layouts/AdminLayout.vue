@@ -8,6 +8,7 @@ import { ArrowLeft, Users2 } from 'lucide-vue-next';
 import AppContent from '@/components/AppContent.vue';
 import AppShell from '@/components/AppShell.vue';
 
+import AppLogo from '@/components/AppLogo.vue';
 import NavMain from '@/components/NavMain.vue';
 import {
     Sidebar,
@@ -17,9 +18,8 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { type NavItem } from '@/types';
-import AppLogo from '@/components/AppLogo.vue';
 import admin from '@/routes/admin';
+import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
     {
@@ -28,7 +28,6 @@ const mainNavItems: NavItem[] = [
         icon: Users2,
     },
 ];
-
 
 interface Props {
     breadcrumbs?: BreadcrumbItemType[];
@@ -41,23 +40,23 @@ withDefaults(defineProps<Props>(), {
 
 <template>
     <AppShell variant="sidebar">
-      <Sidebar collapsible="icon" variant="inset">
-          <SidebarHeader>
-              <SidebarMenu>
-                  <SidebarMenuItem>
-                      <SidebarMenuButton size="lg" as-child>
-                          <Link :href="dashboard()">
-                              <AppLogo />
-                          </Link>
-                      </SidebarMenuButton>
-                  </SidebarMenuItem>
-              </SidebarMenu>
-          </SidebarHeader>
+        <Sidebar collapsible="icon" variant="inset">
+            <SidebarHeader>
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton size="lg" as-child>
+                            <Link :href="dashboard()">
+                                <AppLogo />
+                            </Link>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                </SidebarMenu>
+            </SidebarHeader>
 
-          <SidebarContent>
-              <NavMain :items="mainNavItems" />
-          </SidebarContent>
-      </Sidebar>
+            <SidebarContent>
+                <NavMain :items="mainNavItems" />
+            </SidebarContent>
+        </Sidebar>
         <AppContent variant="sidebar" class="overflow-x-hidden">
             <div
                 class="inline-flex w-full items-center justify-between bg-orange-600 px-4 py-2"

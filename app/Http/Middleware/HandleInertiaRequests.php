@@ -45,10 +45,10 @@ class HandleInertiaRequests extends Middleware
             'quote' => ['message' => trim($message), 'author' => trim($author)],
             'auth' => [
                 'user' => $request->user(),
-                'teams' => fn() => $request->user()?->allTeams(),
+                'teams' => fn () => $request->user()?->allTeams(),
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
-            'view_localhost' => fn() => app()->isLocal(),
+            'view_localhost' => fn () => app()->isLocal(),
             'features' => fn () => $request->user()?->features ?? [],
             'view_admin' => fn () => Features::check($request, 'admin'),
             'is_impersonating' => fn () => app('impersonate')->isImpersonating(),

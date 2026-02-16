@@ -2,7 +2,7 @@
 import Heading from '@/components/Heading.vue';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { type NavItem } from '@/types';
+import type { NavItem } from '@/types';
 import { Link, usePage } from '@inertiajs/vue3';
 
 const sidebarNavItems: NavItem[] = [
@@ -27,10 +27,10 @@ const sidebarNavItems: NavItem[] = [
         current: route().current('appearance.edit'),
     },
     {
-      title: 'Team',
-      href: route('teams.show', usePage().props.auth.user.current_team_id),
-      current: route().current('teams.*'),
-    }
+        title: 'Team',
+        href: route('teams.show', usePage().props.auth.user.current_team_id),
+        current: route().current('teams.*'),
+    },
 ];
 </script>
 

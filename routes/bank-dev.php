@@ -1,8 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Services\JWTService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Redis;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 
 /**
@@ -20,10 +21,15 @@ Route::post('/bank-dev/api/billets', function () {
         'document' => 'required|string',
         'amount' => 'required|numeric|min:0.01',
         'due_date' => 'required|date',
+        'token' => 'required',
     ]);
 
+    if (! app(JWTService::class)->verifyToken($validated['token'])) {
+        return false;
+    }
+
     // Generate a unique billet code (similar to real bank formats)
-    $code = 'BLT' . now()->format('Ymd') . strtoupper(Str::random(8));
+    $code = 'BLT'.now()->format('Ymd').strtoupper(Str::random(8));
     sleep(rand(1, 4));
 
     $expiresAt = \Carbon\Carbon::parse($validated['due_date'])->endOfDay();
@@ -59,7 +65,7 @@ Route::post('/bank-dev/api/billets', function () {
 Route::get('/bank-dev/api/billets/{code}', function (string $code) {
     $billetData = Cache::get("bank_billet:{$code}");
 
-    if (!$billetData) {
+    if (! $billetData) {
         return response()->json([
             'error' => 'Billet not found',
             'message' => "Bank billet with code {$code} does not exist",
@@ -73,7 +79,7 @@ Route::get('/bank-dev/api/billets/{code}', function (string $code) {
         str_pad(rand(0, 9999999999), 10, '0', STR_PAD_LEFT),
         str_pad(rand(0, 9999999999), 10, '0', STR_PAD_LEFT),
         str_pad(rand(0, 9999999999), 10, '0', STR_PAD_LEFT),
-        str_pad((int)($billetData['amount'] * 100), 10, '0', STR_PAD_LEFT)
+        str_pad((int) ($billetData['amount'] * 100), 10, '0', STR_PAD_LEFT)
     );
 
     $billetData['barcode'] = $barcode;
@@ -97,7 +103,7 @@ Route::get('/bank-dev/api/billets/{code}', function (string $code) {
 Route::delete('/bank-dev/api/billets/{code}', function (string $code) {
     $billetData = Cache::get("bank_billet:{$code}");
 
-    if (!$billetData) {
+    if (! $billetData) {
         return response()->json([
             'error' => 'Billet not found',
             'message' => "Bank billet with code {$code} does not exist",
@@ -128,7 +134,7 @@ Route::delete('/bank-dev/api/billets/{code}', function (string $code) {
 Route::post('/bank-dev/api/billets/{code}/pay', function (string $code) {
     $billetData = Cache::get("bank_billet:{$code}");
 
-    if (!$billetData) {
+    if (! $billetData) {
         return response()->json([
             'error' => 'Billet not found',
             'message' => "Bank billet with code {$code} does not exist",
@@ -165,7 +171,7 @@ Route::post('/bank-dev/api/billets/{code}/pay', function (string $code) {
  */
 Route::get('/bank-dev/api/billets', function () {
     $billets = [];
-    $pattern = config('cache.prefix') . ':bank_billet:*';
+    $pattern = config('cache.prefix').':bank_billet:*';
 
     // Get all keys matching the pattern
     $redis = Redis::connection();
@@ -182,7 +188,7 @@ Route::get('/bank-dev/api/billets', function () {
     // Retrieve each billet
     foreach ($keys as $key) {
         // Extract the code from the key (remove prefix)
-        $code = str_replace(config('cache.prefix') . ':bank_billet:', '', $key);
+        $code = str_replace(config('cache.prefix').':bank_billet:', '', $key);
         $billetData = Cache::get("bank_billet:{$code}");
 
         if ($billetData) {
@@ -195,4 +201,3 @@ Route::get('/bank-dev/api/billets', function () {
         'billets' => $billets,
     ]);
 });
-

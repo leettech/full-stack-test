@@ -27,9 +27,9 @@ class Invoice extends Model
     ];
 
     protected $casts = [
-        'issue_date' => 'date',
-        'due_date' => 'date',
-        'payment_date' => 'date',
+        'issue_date' => 'date:Y-m-d',
+        'due_date' => 'date:Y-m-d',
+        'payment_date' => 'date:Y-m-d',
         'metadata' => 'array',
     ];
 
@@ -61,7 +61,7 @@ class Invoice extends Model
     public function isOverdue(): bool
     {
         return $this->due_date < now()
-            && !$this->payment_date
+            && ! $this->payment_date
             && in_array($this->status, ['issued']);
     }
 

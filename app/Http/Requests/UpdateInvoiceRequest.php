@@ -23,7 +23,7 @@ class UpdateInvoiceRequest extends FormRequest
     {
         return [
             'customer_id' => ['sometimes', 'required', 'exists:customers,id'],
-            'status' => ['sometimes', 'required', 'string', 'in:draft,pending,paid,overdue,cancelled'],
+            'status' => ['sometimes', 'required', 'string', 'in:draft,pending,issued,paid,overdue,cancelled'],
             'due_date' => ['sometimes', 'required', 'date', 'after_or_equal:issue_date'],
             'metadata' => ['nullable', 'array'],
             'items' => ['sometimes', 'required', 'array', 'min:1'],

@@ -1,6 +1,4 @@
-<script setup>
-import { ref } from 'vue';
-import { useForm } from '@inertiajs/vue3';
+<script lang="ts" setup>
 import HeadingSmall from '@/components/HeadingSmall.vue';
 import { Button } from '@/components/ui/button';
 import {
@@ -13,6 +11,8 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '@/components/ui/dialog';
+import { useForm } from '@inertiajs/vue3';
+import { ref } from 'vue';
 
 const props = defineProps({
     team: Object,
@@ -21,9 +21,9 @@ const props = defineProps({
 const confirmingTeamDeletion = ref(false);
 const form = useForm({});
 
-const confirmTeamDeletion = () => {
-    confirmingTeamDeletion.value = true;
-};
+// const confirmTeamDeletion = () => {
+//     confirmingTeamDeletion.value = true;
+// };
 
 const deleteTeam = () => {
     form.delete(route('teams.destroy', props.team), {
@@ -44,11 +44,17 @@ const deleteTeam = () => {
             <div class="relative space-y-0.5 text-red-600 dark:text-red-100">
                 <p class="font-medium">Warning</p>
                 <p class="text-sm">
-                    Once a team is deleted, all of its resources and data will be permanently deleted. Before deleting this team, please download any data or information regarding this team that you wish to retain.
+                    Once a team is deleted, all of its resources and data will
+                    be permanently deleted. Before deleting this team, please
+                    download any data or information regarding this team that
+                    you wish to retain.
                 </p>
             </div>
 
-            <Dialog :open="confirmingTeamDeletion" @update:open="confirmingTeamDeletion = $event">
+            <Dialog
+                :open="confirmingTeamDeletion"
+                @update:open="confirmingTeamDeletion = $event"
+            >
                 <DialogTrigger as-child>
                     <Button variant="destructive">Delete Team</Button>
                 </DialogTrigger>
@@ -56,7 +62,9 @@ const deleteTeam = () => {
                     <DialogHeader>
                         <DialogTitle>Delete Team</DialogTitle>
                         <DialogDescription>
-                            Are you sure you want to delete this team? Once a team is deleted, all of its resources and data will be permanently deleted.
+                            Are you sure you want to delete this team? Once a
+                            team is deleted, all of its resources and data will
+                            be permanently deleted.
                         </DialogDescription>
                     </DialogHeader>
 
